@@ -1,0 +1,24 @@
+{
+  "name": "Loreen",
+  "updated_at": "2026-12-11T20:05:00Z",
+  "items": [
+    {
+      "title": "Fiverr gigs: new images and text ready",
+      "status": "done",
+      "updated_at": "2026-12-11T19:20:00Z",
+      "note": "Images and copy are ready. Nothing is published yet."
+    },
+    {
+      "title": "Beni Mellal outreach list ready for tomorrow",
+      "status": "waiting",
+      "updated_at": "2026-12-11T19:45:00Z",
+      "note": "List is ready. Waiting for Ahmed to approve the message before anything goes out."
+    },
+    {
+      "title": "3D office: adding Loreen and the second employee",
+      "status": "in progress",
+      "updated_at": "2026-12-11T20:05:00Z",
+      "note": "Loreen is in the office now. The second employee comes next."
+    }
+  ]
+}
