@@ -87,6 +87,8 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
 .pill--done{background:#ecfdf5;color:#047857}
 .pill--late{background:#fef2f2;color:#b91c1c}
 .pill--demo{background:#fefce8;color:#a16207}
+.pill--waiting{background:#f1f5f9;color:#475569}
+.pill--assistant{background:#fef3c7;color:#b45309}
 .pill--ai{background:#eef2ff;color:#4338ca}
 .dot-av{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
 .dot-av.busy{background:#f59e0b}.dot-av.away{background:#94a3b8}
@@ -313,7 +315,17 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
       ai_chain_done: 'Chain finished',
       ai_chain_no_keys: 'No teammate is connected yet. Add a key in Settings.',
       ai_chain_manual: 'No API for this one. This step waits for you.',
-      ai_handover_note: 'AI handover'
+      ai_handover_note: 'AI handover',
+      loreen_list: "Loreen's list",
+      loreen_from_file: 'Read from loreen-tasks.json in the app folder.',
+      loreen_stale: 'Could not read loreen-tasks.json. Showing the last list saved in this browser.',
+      loreen_empty: 'Nothing on the list right now.',
+      loreen_updated: 'updated',
+      loreen_reload: 'Read the file again',
+      find_loreen: 'Find Loreen',
+      status_waiting: 'Waiting',
+      kind_assistant: 'Personal assistant',
+      assistant_word: 'Personal assistant'
     },
     ar: {
       app_title: 'مكتب افتراضي',
@@ -412,7 +424,17 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
       ai_chain_done: 'السلسلة كملات',
       ai_chain_no_keys: 'مازال ما كاين حتى زميل مربوط. زيد مفتاح فالإعدادات.',
       ai_chain_manual: 'هاد الواحد ما عندو API. هاد الخطوة كتسنى فيك.',
-      ai_handover_note: 'تسليم بين الذكاء الاصطناعي'
+      ai_handover_note: 'تسليم بين الذكاء الاصطناعي',
+      loreen_list: 'لائحة لورين',
+      loreen_from_file: 'كتقرا من ملف loreen-tasks.json فمجلد التطبيق.',
+      loreen_stale: 'ما قدرناش نقراو loreen-tasks.json. كنوريو آخر لائحة تسجلت فهاد المتصفح.',
+      loreen_empty: 'ما كاين حتى شي حاجة فاللائحة دابا.',
+      loreen_updated: 'تحدثات',
+      loreen_reload: 'عاود قرا الملف',
+      find_loreen: 'لقا لورين',
+      status_waiting: 'كتسنى',
+      kind_assistant: 'مساعد شخصي',
+      assistant_word: 'مساعد شخصي'
     }
   };
 
@@ -466,7 +488,8 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
       dep('d_sales', 'Marketing & Sales', 'rose'),
       dep('d_support', 'Customer service', 'sky'),
       dep('d_ai', 'AI corner', 'violet', 'ai'),
-      dep('d_meeting', 'Meeting room', 'slate', 'meeting')
+      dep('d_meeting', 'Meeting room', 'slate', 'meeting'),
+      dep('d_loreen', "Loreen's desk", 'amber')
     ];
     var people = [
       per('p_nadia', 'Nadia', 'Front desk', 'd_reception', { responsibilities: 'Greets visitors, answers the phone, routes requests to the right room.' }),
@@ -477,7 +500,8 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
       per('p_khalid', 'Khalid', 'Customer service', 'd_support', { responsibilities: 'Answers client messages, logs requests, passes fixes to Production.' }),
       per('p_gemini', 'Gemini', 'Research & drafting', 'd_ai', { kind: 'ai', availability: 'away', responsibilities: 'Research notes and first drafts for the other rooms.' }),
       per('p_gpt', 'GPT', 'Writing & code review', 'd_ai', { kind: 'ai', availability: 'away', responsibilities: 'Text polish and code review for the other rooms.' }),
-      per('p_flow', 'Google Flow', 'Video generation', 'd_ai', { kind: 'ai', availability: 'away', responsibilities: 'Short videos for the marketing room. No API: you drive this one by hand.' })
+      per('p_flow', 'Google Flow', 'Video generation', 'd_ai', { kind: 'ai', availability: 'away', responsibilities: 'Short videos for the marketing room. No API: you drive this one by hand.' }),
+      per('p_loreen', 'Loreen', 'مساعدتك الشخصية', 'd_loreen', { kind: 'assistant', availability: 'available', responsibilities: "Ahmed's personal assistant. Keeps his list moving and tells him what changed." })
     ];
     function task(id, title, project, assigneeId, deptId, due, status, output, extra) {
       return Object.assign({ id: id, title: title, project: project, assigneeId: assigneeId, deptId: deptId, due: due, status: status, output: output, handovers: [], demo: true, createdAt: now, updatedAt: now }, extra || {});
@@ -704,6 +728,7 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
           '<button class="hudbtn" data-act="zoom" data-dir="in" title="' + t('zoom_in') + '" aria-label="' + t('zoom_in') + '">+</button>' +
           '<button class="hudbtn" data-act="zoom" data-dir="out" title="' + t('zoom_out') + '" aria-label="' + t('zoom_out') + '">&minus;</button>' +
           '<button class="hudbtn" data-act="recenter" title="' + t('recenter') + '" aria-label="' + t('recenter') + '">&#10530;</button>' +
+          '<button class="hudbtn" data-act="focus-loreen" title="' + t('find_loreen') + '" aria-label="' + t('find_loreen') + '" style="color:#b45309;background:rgba(255,251,235,.96);border-color:#fcd34d">&#9733;</button>' +
         '</div>' +
         '<div class="scene-hint">' + t('scene_hint') + '</div>' +
       '</div>' +
@@ -761,6 +786,7 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
       '<button class="btn btn--sm btn--primary" data-act="new-task">+ ' + t('add_task') + '</button></div>' +
       todayStrip() +
       '<div class="cols">' + cols + '</div>' +
+      '<div class="card" style="margin-top:16px">' + loreenListHTML() + '</div>' +
       '</section>';
   }
 
@@ -787,6 +813,11 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
       '<div class="tiny muted">' + t('last_update') + '</div>' +
       '<div class="small">' + (p.lastUpdate && p.lastUpdate.text ? esc(p.lastUpdate.text) : '<span class="muted">&mdash;</span>') +
         (p.lastUpdate && p.lastUpdate.at ? ' <span class="tiny muted">(' + fmtAgo(p.lastUpdate.at) + ')</span>' : '') + '</div>' +
+      (p.id === LOREEN_ID && loreenItems().length ? '<div class="divider"></div>' +
+        '<div class="tiny muted">' + t('loreen_list') + '</div>' +
+        loreenItems().slice(0, 5).map(function (x) {
+          return '<div class="taskline" style="cursor:default"><span class="tt">' + esc(x.title) + '</span>' + statusPill(x.status) + '</div>';
+        }).join('') : '') +
       '<div class="actions">' +
         '<button class="btn btn--sm" data-act="new-task-person" data-id="' + p.id + '">+ ' + t('add_task') + '</button>' +
         '<button class="btn btn--sm" data-act="edit-person" data-id="' + p.id + '">' + t('edit') + '</button>' +
@@ -796,10 +827,12 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
   }
 
   function peopleView() {
-    var humans = state.people.filter(function (p) { return p.kind !== 'ai'; });
+    var assistants = state.people.filter(function (p) { return p.kind === 'assistant'; });
+    var humans = state.people.filter(function (p) { return p.kind !== 'ai' && p.kind !== 'assistant'; });
     var ais = state.people.filter(function (p) { return p.kind === 'ai'; });
     return '<section class="wrap">' + demoBanner() +
       '<div class="section-head"><h2>' + t('nav_people') + '</h2><button class="btn btn--sm btn--primary" data-act="new-person">+ ' + t('add_person') + '</button></div>' +
+      (assistants.length ? '<div class="section-head"><h2>' + t('assistant_word') + '</h2></div><div class="grid">' + assistants.map(personCard).join('') + '</div>' : '') +
       (state.people.length ? '<div class="grid">' + humans.map(personCard).join('') + '</div>' : '<div class="empty">' + t('nothing_here') + '</div>') +
       (ais.length ? '<div class="section-head"><h2>' + t('room_ai') + '</h2></div><div class="grid">' + ais.map(personCard).join('') + '</div>' : '') +
       '</section>';
@@ -880,15 +913,17 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
     var p = d.id ? personById(d.id) : null;
     var deptId = p ? p.deptId : (d.deptId || (state.departments[0] && state.departments[0].id) || '');
     return {
-      title: p ? (p.kind === 'ai' ? p.name : t('edit_person')) : t('add_person'),
+      title: p ? ((p.kind === 'ai' || p.kind === 'assistant') ? p.name : t('edit_person')) : t('add_person'),
       body: (p && p.kind === 'ai' ? aiPanelHTML(p) : '') +
+        (p && p.id === LOREEN_ID ? '<div class="ai-panel" style="margin-bottom:12px">' + loreenListHTML() + '</div>' : '') +
         '<form data-form="person" data-id="' + (p ? p.id : '') + '">' +
         '<div class="field"><label>' + t('person_name') + '</label><input name="name" required aria-label="' + t('person_name') + '" value="' + esc(p ? p.name : '') + '" /></div>' +
         '<div class="field"><label>' + t('person_role') + '</label><input name="role" aria-label="' + t('person_role') + '" value="' + esc(p ? p.role : '') + '" /></div>' +
         '<div class="row2">' +
           '<div class="field"><label>' + t('person_kind') + '</label><select name="kind" aria-label="' + t('person_kind') + '">' +
             '<option value="human"' + (p && p.kind === 'ai' ? '' : ' selected') + '>' + t('kind_human') + '</option>' +
-            '<option value="ai"' + (p && p.kind === 'ai' ? ' selected' : '') + '>' + t('kind_ai') + '</option></select></div>' +
+            '<option value="ai"' + (p && p.kind === 'ai' ? ' selected' : '') + '>' + t('kind_ai') + '</option>' +
+            '<option value="assistant"' + (p && p.kind === 'assistant' ? ' selected' : '') + '>' + t('kind_assistant') + '</option></select></div>' +
           '<div class="field"><label>' + t('room') + '</label><select name="deptId" aria-label="' + t('room') + '">' + roomOptions(deptId) + '</select></div>' +
         '</div>' +
         '<div class="field"><label>' + t('availability') + '</label><select name="availability" aria-label="' + t('availability') + '">' +
@@ -1297,6 +1332,91 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
       '<ul class="hist">' + items + '</ul>';
   }
 
+  /* ---------------- Loreen: personal assistant with a list from a file ---------------- */
+  var LOREEN_ID = 'p_loreen';
+  var LOREEN_FILE = 'loreen-tasks.json';
+
+  function migrateLoreen() {
+    var dep = null;
+    for (var i = 0; i < state.departments.length; i++) if (state.departments[i].id === 'd_loreen') dep = state.departments[i];
+    if (!dep) {
+      state.departments.push({ id: 'd_loreen', name: "Loreen's desk", color: 'amber', kind: 'dept' });
+    }
+    var p = null;
+    for (var j = 0; j < state.people.length; j++) if (state.people[j].id === LOREEN_ID) p = state.people[j];
+    if (!p) {
+      state.people.push({
+        id: LOREEN_ID, name: 'Loreen', role: 'مساعدتك الشخصية', deptId: 'd_loreen',
+        kind: 'assistant', availability: 'available', demo: false,
+        responsibilities: "Ahmed's personal assistant. Keeps his list moving and tells him what changed.",
+        lastUpdate: { text: '', at: nowISO() }
+      });
+    } else if (p.kind !== 'assistant') {
+      p.kind = 'assistant';
+    }
+  }
+
+  function loreenStatus(raw) {
+    var v = String(raw || '').toLowerCase().replace(/[\s_\-]+/g, ' ').trim();
+    if (v === 'done' || v === 'complete' || v === 'completed' || v === 'finished') return 'done';
+    if (v === 'waiting' || v === 'blocked' || v === 'pending' || v === 'todo' || v === 'next') return 'waiting';
+    return 'in_progress';
+  }
+
+  function normalizeLoreen(data) {
+    var list = Array.isArray(data) ? data : ((data && (data.items || data.tasks || data.list)) || []);
+    return list.filter(function (x) { return x && (x.title || x.task); }).map(function (x) {
+      return {
+        title: String(x.title || x.task).slice(0, 220),
+        status: loreenStatus(x.status),
+        updated_at: x.updated_at || x.updatedAt || x.at || '',
+        note: String(x.note || x.details || x.notes || '').slice(0, 300)
+      };
+    });
+  }
+
+  function loreenStore() { return state.loreenTasks || null; }
+  function loreenItems() { var l = loreenStore(); return l && Array.isArray(l.items) ? l.items : []; }
+
+  function loadLoreenTasks(again) {
+    if (typeof fetch !== 'function') return;
+    var url = LOREEN_FILE + (again ? '?v=' + Date.now() : '');
+    fetch(url, { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (data) {
+      state.loreenTasks = {
+        items: normalizeLoreen(data),
+        updated_at: (data && data.updated_at) || '',
+        fetchedAt: nowISO(), source: LOREEN_FILE, stale: false
+      };
+      save(); render();
+    }).catch(function () {
+      var prev = loreenStore();
+      state.loreenTasks = prev
+        ? Object.assign({}, prev, { stale: true })
+        : { items: [], updated_at: '', fetchedAt: nowISO(), source: LOREEN_FILE, stale: true };
+      save(); render();
+    });
+  }
+
+  function loreenListHTML() {
+    var st = loreenStore(), items = loreenItems();
+    var note = !st ? '<div class="tiny muted">' + t('loreen_from_file') + '</div>'
+      : (st.stale ? '<div class="tiny" style="color:#b45309">' + t('loreen_stale') + '</div>'
+        : '<div class="tiny muted">' + t('loreen_from_file') + '</div>');
+    var rows = items.length ? '<ul class="hist">' + items.map(function (x) {
+      return '<li><div class="h-at">' + statusPill(x.status) +
+        (x.updated_at ? ' &middot; ' + t('loreen_updated') + ' ' + fmtAgo(x.updated_at) : '') + '</div>' +
+        '<div class="small"><strong>' + esc(x.title) + '</strong></div>' +
+        (x.note ? '<div class="tiny muted">' + esc(x.note) + '</div>' : '') + '</li>';
+    }).join('') + '</ul>' : '<div class="tiny muted">' + t('loreen_empty') + '</div>';
+    return '<div class="section-head"><h2>' + t('loreen_list') + '</h2>' +
+      (st && st.fetchedAt ? '<span class="tiny muted">' + t('loreen_updated') + ' ' + fmtAgo(st.fetchedAt) + '</span>' : '') +
+      '<button class="btn btn--sm btn--ghost" data-act="loreen-reload">&#8635; ' + t('loreen_reload') + '</button></div>' +
+      note + rows;
+  }
+
   function aiPanelHTML(p) {
     var st = aiStateOf(p), cfg = aiConfig(p), last = p.aiLast, busy = ui.aiBusy === p.id;
     var pill = st === 'connected' ? 'pill--ok' : (st === 'manual' ? 'pill' : 'pill--demo');
@@ -1360,6 +1480,7 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
         p.ai = { provider: d.provider, model: d.model, baseUrl: '' };
       }
     });
+    migrateLoreen();
   }
 
   /* ---------------- mutations ---------------- */
@@ -1621,10 +1742,12 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
         save(); render();
       });
     }
+    else if (act === 'loreen-reload') { loadLoreenTasks(true); toast(t('loreen_reload')); }
     else if (act === 'ai-pass') { aiPassTo(id, el.getAttribute('data-to')); }
     else if (act === 'ai-chain') { aiChainRun(id); }
     else if (act === 'zoom' && window.Office3D) { window.Office3D.zoom(el.getAttribute('data-dir') === 'in' ? 1 : -1); }
     else if (act === 'recenter' && window.Office3D) { window.Office3D.resetView(); }
+    else if (act === 'focus-loreen' && window.Office3D) { window.Office3D.focus(LOREEN_ID, 2.0); }
     else if (act === 'toggle-view') {
       if (!state.office) state.office = { name: 'My Office' };
       state.office.mode = (state.office.mode === 'cards') ? '3d' : 'cards';
@@ -1718,6 +1841,7 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
   migrateAI();
   save();
   render();
+  loadLoreenTasks(false);
   window.addEventListener('resize', function () { if (window.Office3D) window.Office3D.resize(); });
   window.OfficeApp = {
     getState: function () { return state; }, render: render, version: 2,
