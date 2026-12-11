@@ -199,7 +199,7 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
       nav_office: 'Office', nav_board: 'Board', nav_people: 'People', nav_settings: 'Settings',
       office_plan: 'Office plan', today: 'Today',
       add_room: 'Add room', add_person: 'Add person', add_task: 'New task',
-      people_word: 'people', open_tasks: 'open', tasks_word: 'tasks',
+      people_word: 'people', person_one: 'person', open_tasks: 'open', tasks_word: 'tasks',
       room_reception: 'reception', room_meeting: 'meeting room', room_ai: 'AI desk', room_dept: 'dept',
       empty_room: 'Empty room',
       late: 'Late', due_today: 'Due today', needs_decision: 'Waiting for your decision',
@@ -254,7 +254,7 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
       nav_office: 'المكتب', nav_board: 'المهام', nav_people: 'الفريق', nav_settings: 'الإعدادات',
       office_plan: 'مخطط المكتب', today: 'اليوم',
       add_room: 'إضافة غرفة', add_person: 'إضافة شخص', add_task: 'مهمة جديدة',
-      people_word: 'أشخاص', open_tasks: 'مفتوحة', tasks_word: 'مهام',
+      people_word: 'أشخاص', person_one: 'شخص', open_tasks: 'مفتوحة', tasks_word: 'مهام',
       room_reception: 'الاستقبال', room_meeting: 'قاعة الاجتماعات', room_ai: 'مكتب الذكاء الاصطناعي', room_dept: 'قسم',
       empty_room: 'غرفة فارغة',
       late: 'متأخرة', due_today: 'تسليم اليوم', needs_decision: 'تنتظر قرارك',
@@ -332,6 +332,11 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
     if (!parts.length) return '?';
     if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+
+  function peopleLabel(n) {
+    if (ui.lang === 'ar') return n + ' ' + t('people_word');
+    return n + ' ' + (n === 1 ? t('person_one') : t('people_word'));
   }
 
   function seed() {
@@ -533,7 +538,7 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
       '<div class="room-top"><span class="room-icon"><span>' + roomIcon(d.kind) + '</span></span><span class="rn">' + esc(d.name) + '</span>' +
       (d.kind !== 'dept' ? '<span class="tag">' + t('room_' + d.kind) + '</span>' : '') + '</div>' +
       '<div class="room-people">' + (members.length ? members.slice(0, 6).map(function (p) { return avatar(p); }).join('') : '<span class="muted tiny">' + t('empty_room') + '</span>') + '</div>' +
-      '<div class="room-foot"><span><b>' + members.length + '</b> ' + t('people_word') + '</span><span><b>' + tasks.length + '</b> ' + t('open_tasks') + '</span></div>' +
+      '<div class="room-foot"><span>' + peopleLabel(members.length) + '</span><span><b>' + tasks.length + '</b> ' + t('open_tasks') + '</span></div>' +
       '</article>';
   }
 
@@ -628,6 +633,7 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
       '<div class="small">' + (p.lastUpdate && p.lastUpdate.text ? esc(p.lastUpdate.text) : '<span class="muted">&mdash;</span>') +
         (p.lastUpdate && p.lastUpdate.at ? ' <span class="tiny muted">(' + fmtAgo(p.lastUpdate.at) + ')</span>' : '') + '</div>' +
       '<div class="actions">' +
+        '<button class="btn btn--sm" data-act="new-task-person" data-id="' + p.id + '">+ ' + t('add_task') + '</button>' +
         '<button class="btn btn--sm" data-act="edit-person" data-id="' + p.id + '">' + t('edit') + '</button>' +
         '<button class="btn btn--sm btn--ghost" data-act="delete-person" data-id="' + p.id + '">' + t('delete') + '</button>' +
       '</div>' +
@@ -720,20 +726,20 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
     return {
       title: p ? t('edit_person') : t('add_person'),
       body: '<form data-form="person" data-id="' + (p ? p.id : '') + '">' +
-        '<div class="field"><label>' + t('person_name') + '</label><input name="name" required value="' + esc(p ? p.name : '') + '" /></div>' +
-        '<div class="field"><label>' + t('person_role') + '</label><input name="role" value="' + esc(p ? p.role : '') + '" /></div>' +
+        '<div class="field"><label>' + t('person_name') + '</label><input name="name" required aria-label="' + t('person_name') + '" value="' + esc(p ? p.name : '') + '" /></div>' +
+        '<div class="field"><label>' + t('person_role') + '</label><input name="role" aria-label="' + t('person_role') + '" value="' + esc(p ? p.role : '') + '" /></div>' +
         '<div class="row2">' +
-          '<div class="field"><label>' + t('person_kind') + '</label><select name="kind">' +
+          '<div class="field"><label>' + t('person_kind') + '</label><select name="kind" aria-label="' + t('person_kind') + '">' +
             '<option value="human"' + (p && p.kind === 'ai' ? '' : ' selected') + '>' + t('kind_human') + '</option>' +
             '<option value="ai"' + (p && p.kind === 'ai' ? ' selected' : '') + '>' + t('kind_ai') + '</option></select></div>' +
-          '<div class="field"><label>' + t('room') + '</label><select name="deptId">' + roomOptions(deptId) + '</select></div>' +
+          '<div class="field"><label>' + t('room') + '</label><select name="deptId" aria-label="' + t('room') + '">' + roomOptions(deptId) + '</select></div>' +
         '</div>' +
-        '<div class="field"><label>' + t('availability') + '</label><select name="availability">' +
+        '<div class="field"><label>' + t('availability') + '</label><select name="availability" aria-label="' + t('availability') + '">' +
           ['available', 'busy', 'away'].map(function (a) {
             return '<option value="' + a + '"' + (p && p.availability === a ? ' selected' : (!p && a === 'available' ? ' selected' : '')) + '>' + t('av_' + a) + '</option>';
           }).join('') + '</select></div>' +
-        '<div class="field"><label>' + t('responsibilities') + '</label><textarea name="responsibilities">' + esc(p ? p.responsibilities : '') + '</textarea></div>' +
-        '<div class="field"><label>' + t('last_update') + '</label><input name="lastUpdate" placeholder="' + t('update_ph') + '" value="' + esc(p && p.lastUpdate ? p.lastUpdate.text : '') + '" /></div>' +
+        '<div class="field"><label>' + t('responsibilities') + '</label><textarea name="responsibilities" aria-label="' + t('responsibilities') + '">' + esc(p ? p.responsibilities : '') + '</textarea></div>' +
+        '<div class="field"><label>' + t('last_update') + '</label><input name="lastUpdate" aria-label="' + t('last_update') + '" placeholder="' + t('update_ph') + '" value="' + esc(p && p.lastUpdate ? p.lastUpdate.text : '') + '" /></div>' +
         '<div class="form-actions"><button type="button" class="btn" data-act="close-drawer">' + t('cancel') + '</button>' +
         '<button class="btn btn--primary" type="submit">' + t('save') + '</button></div>' +
         '</form>'
@@ -746,17 +752,17 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
     return {
       title: t('add_task') + (d.deptId && deptById(d.deptId) ? ' &middot; ' + esc(deptById(d.deptId).name) : ''),
       body: '<form data-form="task" data-id="">' +
-        '<div class="field"><label>' + t('task_title') + '</label><input name="title" required placeholder="' + t('task_title') + '" /></div>' +
-        '<div class="field"><label>' + t('project') + '</label><input name="project" /></div>' +
+        '<div class="field"><label>' + t('task_title') + '</label><input name="title" required aria-label="' + t('task_title') + '" placeholder="' + t('task_title') + '" /></div>' +
+        '<div class="field"><label>' + t('project') + '</label><input name="project" aria-label="' + t('project') + '" /></div>' +
         '<div class="row2">' +
-          '<div class="field"><label>' + t('room') + '</label><select name="deptId" data-role="dept-select">' + roomOptions(deptId) + '</select></div>' +
-          '<div class="field"><label>' + t('owner') + '</label><select name="assigneeId">' + personOptions(firstIn ? firstIn.id : '', deptId) + '</select></div>' +
+          '<div class="field"><label>' + t('room') + '</label><select name="deptId" data-role="dept-select" aria-label="' + t('room') + '">' + roomOptions(deptId) + '</select></div>' +
+          '<div class="field"><label>' + t('owner') + '</label><select name="assigneeId" aria-label="' + t('owner') + '">' + personOptions(d.assigneeId || (firstIn ? firstIn.id : ''), deptId) + '</select></div>' +
         '</div>' +
         '<div class="row2">' +
-          '<div class="field"><label>' + t('due') + '</label><input type="date" name="due" /></div>' +
-          '<div class="field"><label>' + t('status') + '</label><select name="status">' + statusOptions('new') + '</select></div>' +
+          '<div class="field"><label>' + t('due') + '</label><input type="date" name="due" aria-label="' + t('due') + '" /></div>' +
+          '<div class="field"><label>' + t('status') + '</label><select name="status" aria-label="' + t('status') + '">' + statusOptions('new') + '</select></div>' +
         '</div>' +
-        '<div class="field"><label>' + t('output') + '</label><textarea name="output" placeholder="' + t('output') + '"></textarea></div>' +
+        '<div class="field"><label>' + t('output') + '</label><textarea name="output" aria-label="' + t('output') + '" placeholder="' + t('output') + '"></textarea></div>' +
         '<div class="form-actions"><button type="button" class="btn" data-act="close-drawer">' + t('cancel') + '</button>' +
         '<button class="btn btn--primary" type="submit">' + t('save') + '</button></div>' +
         '</form>'
@@ -804,17 +810,17 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
     return {
       title: t('edit_task'),
       body: '<form data-form="task" data-id="' + task.id + '">' +
-        '<div class="field"><label>' + t('task_title') + '</label><input name="title" required value="' + esc(task.title) + '" /></div>' +
-        '<div class="field"><label>' + t('project') + '</label><input name="project" value="' + esc(task.project || '') + '" /></div>' +
+        '<div class="field"><label>' + t('task_title') + '</label><input name="title" required aria-label="' + t('task_title') + '" value="' + esc(task.title) + '" /></div>' +
+        '<div class="field"><label>' + t('project') + '</label><input name="project" aria-label="' + t('project') + '" value="' + esc(task.project || '') + '" /></div>' +
         '<div class="row2">' +
-          '<div class="field"><label>' + t('room') + '</label><select name="deptId">' + roomOptions(task.deptId) + '</select></div>' +
-          '<div class="field"><label>' + t('owner') + '</label><select name="assigneeId">' + personOptions(task.assigneeId) + '</select></div>' +
+          '<div class="field"><label>' + t('room') + '</label><select name="deptId" aria-label="' + t('room') + '">' + roomOptions(task.deptId) + '</select></div>' +
+          '<div class="field"><label>' + t('owner') + '</label><select name="assigneeId" aria-label="' + t('owner') + '">' + personOptions(task.assigneeId) + '</select></div>' +
         '</div>' +
         '<div class="row2">' +
-          '<div class="field"><label>' + t('due') + '</label><input type="date" name="due" value="' + esc(task.due || '') + '" /></div>' +
-          '<div class="field"><label>' + t('status') + '</label><select name="status">' + statusOptions(task.status) + '</select></div>' +
+          '<div class="field"><label>' + t('due') + '</label><input type="date" name="due" aria-label="' + t('due') + '" value="' + esc(task.due || '') + '" /></div>' +
+          '<div class="field"><label>' + t('status') + '</label><select name="status" aria-label="' + t('status') + '">' + statusOptions(task.status) + '</select></div>' +
         '</div>' +
-        '<div class="field"><label>' + t('output') + '</label><textarea name="output">' + esc(task.output || '') + '</textarea></div>' +
+        '<div class="field"><label>' + t('output') + '</label><textarea name="output" aria-label="' + t('output') + '">' + esc(task.output || '') + '</textarea></div>' +
         '<div class="form-actions"><button type="button" class="btn" data-act="back-task" data-id="' + task.id + '">' + t('cancel') + '</button>' +
         '<button class="btn btn--primary" type="submit">' + t('save') + '</button></div>' +
         '</form>'
@@ -830,12 +836,12 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
       title: t('handover') + ' &middot; ' + esc(task.title),
       body: '<div class="note" style="margin-bottom:12px">' + t('handed_by') + ': ' + (from ? esc(from.name) : t('unassigned')) + ' (' + esc(deptName(task.deptId)) + ')</div>' +
         '<form data-form="handover" data-id="' + task.id + '">' +
-        '<div class="field"><label>' + t('handover_to_room') + '</label><select name="toDeptId">' + roomOptions(task.deptId) + '</select></div>' +
-        '<div class="field"><label>' + t('handover_to_person') + '</label><select name="toPersonId" required>' +
+        '<div class="field"><label>' + t('handover_to_room') + '</label><select name="toDeptId" aria-label="' + t('handover_to_room') + '">' + roomOptions(task.deptId) + '</select></div>' +
+        '<div class="field"><label>' + t('handover_to_person') + '</label><select name="toPersonId" required aria-label="' + t('handover_to_person') + '">' +
           targets.map(function (p) { return '<option value="' + p.id + '">' + esc(p.name) + ' &middot; ' + esc(deptName(p.deptId)) + '</option>'; }).join('') +
         '</select></div>' +
-        '<div class="field"><label>' + t('handover_what') + '</label><textarea name="note" required placeholder="' + t('handover_ph') + '"></textarea></div>' +
-        '<div class="field"><label>' + t('status') + '</label><select name="status">' + statusOptions('new') + '</select></div>' +
+        '<div class="field"><label>' + t('handover_what') + '</label><textarea name="note" required aria-label="' + t('handover_what') + '" placeholder="' + t('handover_ph') + '"></textarea></div>' +
+        '<div class="field"><label>' + t('status') + '</label><select name="status" aria-label="' + t('status') + '">' + statusOptions('new') + '</select></div>' +
         '<div class="form-actions"><button type="button" class="btn" data-act="back-task" data-id="' + task.id + '">' + t('cancel') + '</button>' +
         '<button class="btn btn--primary" type="submit">' + t('handover') + '</button></div>' +
         '</form>'
@@ -850,7 +856,7 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
     var open = tasks.filter(function (x) { return x.status !== 'done'; });
     return {
       title: d.name,
-      body: '<div class="actions" style="margin-bottom:12px"><span class="pill">' + members.length + ' ' + t('people_word') + '</span>' +
+      body: '<div class="actions" style="margin-bottom:12px"><span class="pill">' + peopleLabel(members.length) + '</span>' +
         '<span class="pill">' + open.length + ' ' + t('open_tasks') + '</span>' +
         (d.demo ? '<span class="pill pill--demo">' + t('demo') + '</span>' : '') + '</div>' +
         '<div class="actions">' +
@@ -878,8 +884,8 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
     return {
       title: dep ? t('edit_room') : t('add_room'),
       body: '<form data-form="dept" data-id="' + (dep ? dep.id : '') + '">' +
-        '<div class="field"><label>' + t('dept_name') + '</label><input name="name" required value="' + esc(dep ? dep.name : '') + '" /></div>' +
-        '<div class="field"><label>' + t('dept_kind') + '</label><select name="kind">' +
+        '<div class="field"><label>' + t('dept_name') + '</label><input name="name" required aria-label="' + t('dept_name') + '" value="' + esc(dep ? dep.name : '') + '" /></div>' +
+        '<div class="field"><label>' + t('dept_kind') + '</label><select name="kind" aria-label="' + t('dept_kind') + '">' +
           [['dept', t('room_dept')], ['reception', t('room_reception')], ['meeting', t('room_meeting')], ['ai', t('room_ai')]].map(function (k) {
             return '<option value="' + k[0] + '"' + (kind === k[0] ? ' selected' : '') + '>' + k[1] + '</option>';
           }).join('') + '</select></div>' +
@@ -1091,6 +1097,11 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
     else if (act === 'new-person') { ui.drawer = { type: 'person', deptId: dept }; render(); }
     else if (act === 'edit-person') { ui.drawer = { type: 'person', id: id }; render(); }
     else if (act === 'new-task') { ui.drawer = { type: 'task', deptId: dept }; render(); }
+    else if (act === 'new-task-person') {
+      var pp = personById(id);
+      ui.drawer = { type: 'task', deptId: pp ? pp.deptId : null, assigneeId: pp ? pp.id : null };
+      render();
+    }
     else if (act === 'edit-task') { ui.drawer = { type: 'taskEdit', id: id }; render(); }
     else if (act === 'back-task') { ui.drawer = { type: 'task', id: id }; render(); }
     else if (act === 'new-dept') { ui.drawer = { type: 'dept' }; render(); }
