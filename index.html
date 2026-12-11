@@ -1491,7 +1491,7 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
             '<div class="tiny muted">' + (keys[cfg.provider] ? t('ai_key_saved') : t('ai_hint')) + '</div>' +
             (cfg.provider === 'groq' ? '<div class="tiny muted">' + t('ai_groq_hint') + '</div>' : '') + '</div>' +
           '<div class="field"><label>' + t('ai_base') + '</label><input name="baseUrl" value="' + esc(cfg.baseUrl) + '" placeholder="' + (cfg.provider === 'groq' ? GROQ_BASE : 'https://api.openai.com') + '" />' +
-            '<div class="tiny muted">' + t('ai_proxy_note') + '</div></div>' +
+            (cfg.provider === 'groq' ? '' : '<div class="tiny muted">' + t('ai_proxy_note') + '</div>') + '</div>' +
           '<div class="form-actions">' +
             '<button type="button" class="btn btn--sm" data-act="ai-clear" data-id="' + p.id + '">' + t('ai_clear') + '</button>' +
             '<button class="btn btn--sm btn--primary" type="submit">' + t('ai_save') + '</button></div>' +
