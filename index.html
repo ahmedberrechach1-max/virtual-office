@@ -239,7 +239,7 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
       next_owner: 'Next step owner', current_tasks: 'Current tasks', no_tasks: 'No tasks yet',
       demo: 'Demo', demo_banner: 'Demo data: example rooms, people and tasks. Clear it when you add your own.',
       clear_demo: 'Clear demo data', reset_all: 'Reset everything',
-      ai_not_connected: 'AI teammate, not connected', ai_note: 'Card only. Nothing is sent to this AI yet.',
+      ai_not_connected: 'AI teammate, not connected', ai_note: 'AI teammate. Nothing is sent unless a key is saved in this browser.',
       start: 'Start', send_review: 'Send to review', complete: 'Complete', reopen: 'Reopen',
       new_task_for: 'New task in', new_person_for: 'Add person to',
       projects: 'projects', nothing_here: 'Nothing here yet',
@@ -267,7 +267,7 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
       other_rooms: 'Other rooms', all_rooms: 'All rooms', filter_clear: 'Show all',
       handover_ph: 'What the next person receives (files, decision, draft...)',
       demo_card_note: 'Demo card: example data, edit or delete it.',
-      ai_task_note: 'Placeholder task for an AI teammate. Nothing is sent anywhere yet.',
+      ai_task_note: 'Task for an AI teammate. Run it, or pass it down the chain.',
       board_empty_col: 'Drop tasks here',
       storage_warn: 'This browser blocked local saving, so changes will be lost on reload.',
       lounge: 'Lounge',
@@ -302,7 +302,18 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
       ai_tasks: 'open tasks',
       ai_saved: 'Key saved',
       ai_cleared: 'Key removed',
-      ai_proxy_note: 'OpenAI calls from a browser are often blocked (CORS). If that happens, put your own proxy URL above.'
+      ai_proxy_note: 'OpenAI calls from a browser are often blocked (CORS). If that happens, put your own proxy URL above.',
+      ai_rate_msg: 'Free tier limit reached. Wait a minute and run it again.',
+      ai_model_msg: 'Model name not found. Check the model in Settings.',
+      ai_chain: 'AI chain',
+      ai_chain_hint: 'Each teammate adds their part in order, and the task moves to whoever is next.',
+      ai_pass: 'Pass to',
+      ai_passed: 'Passed to',
+      ai_chain_run: 'Run the chain',
+      ai_chain_done: 'Chain finished',
+      ai_chain_no_keys: 'No teammate is connected yet. Add a key in Settings.',
+      ai_chain_manual: 'No API for this one. This step waits for you.',
+      ai_handover_note: 'AI handover'
     },
     ar: {
       app_title: 'مكتب افتراضي',
@@ -327,7 +338,7 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
       next_owner: 'المسؤول عن الخطوة التالية', current_tasks: 'المهام الحالية', no_tasks: 'لا مهام بعد',
       demo: 'تجريبي', demo_banner: 'بيانات تجريبية: غرف وأشخاص ومهام كمثال. امسحها ملي تزيد بياناتك.',
       clear_demo: 'مسح البيانات التجريبية', reset_all: 'مسح كلشي',
-      ai_not_connected: 'زميل ذكاء اصطناعي، غير مربوط', ai_note: 'بطاقة فقط. ما كيتصيفط حتى شي حاجة لهاد الذكاء الاصطناعي.',
+      ai_not_connected: 'زميل ذكاء اصطناعي، غير مربوط', ai_note: 'زميل ذكاء اصطناعي. ما كيتصيفط حتى شي حاجة إلا كان مفتاح مسجل فهاد المتصفح.',
       start: 'بدء', send_review: 'إرسال للمراجعة', complete: 'إكمال', reopen: 'إعادة فتح',
       new_task_for: 'مهمة جديدة فـ', new_person_for: 'زيد شخص فـ',
       projects: 'مشاريع', nothing_here: 'ما كاين حتى شي حاجة',
@@ -355,7 +366,7 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
       other_rooms: 'غرف أخرى', all_rooms: 'كل الغرف', filter_clear: 'بين كلشي',
       handover_ph: 'شنو كياخد اللي من بعده (ملفات، قرار، مسودة...)',
       demo_card_note: 'بطاقة تجريبية: بيانات مثال، عدلها ولا امسحها.',
-      ai_task_note: 'مهمة مؤقتة لزميل ذكاء اصطناعي. ما كيتصيفط حتى شي حاجة دابا.',
+      ai_task_note: 'مهمة لزميل ذكاء اصطناعي. شغلها، ولا سلمها للي من بعدو.',
       board_empty_col: 'دوز المهام هنا',
       storage_warn: 'المتصفح منع التسجيل المحلي، التغييرات غادي تضيع ملي تعاود تحمّل.',
       lounge: 'بلاصة الراحة',
@@ -390,7 +401,18 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
       ai_tasks: 'مهام مفتوحة',
       ai_saved: 'تسجل المفتاح',
       ai_cleared: 'تحيد المفتاح',
-      ai_proxy_note: 'الطلبات لـOpenAI من المتصفح غالبا كتتبلوكا (CORS). إلا وقع هادشي، حط فوق عنوان بروكسي ديالك.'
+      ai_proxy_note: 'الطلبات لـOpenAI من المتصفح غالبا كتتبلوكا (CORS). إلا وقع هادشي، حط فوق عنوان بروكسي ديالك.',
+      ai_rate_msg: 'وصلتي للحد ديال النسخة المجانية. تسنى دقيقة وعاود.',
+      ai_model_msg: 'اسم الموديل ما لقيناهش. تحقق منو فالإعدادات.',
+      ai_chain: 'سلسلة الذكاء الاصطناعي',
+      ai_chain_hint: 'كل زميل كيزيد الجزء ديالو بالترتيب، والمهمة كتمشي لللي من بعده.',
+      ai_pass: 'سلّم لـ',
+      ai_passed: 'تسلّمت لـ',
+      ai_chain_run: 'شغل السلسلة',
+      ai_chain_done: 'السلسلة كملات',
+      ai_chain_no_keys: 'مازال ما كاين حتى زميل مربوط. زيد مفتاح فالإعدادات.',
+      ai_chain_manual: 'هاد الواحد ما عندو API. هاد الخطوة كتسنى فيك.',
+      ai_handover_note: 'تسليم بين الذكاء الاصطناعي'
     }
   };
 
@@ -453,9 +475,9 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
       per('p_hicham', 'Hicham', 'Web developer', 'd_prod', { responsibilities: 'Builds and fixes pages, checks the work before it goes out.' }),
       per('p_imane', 'Imane', 'Marketing & sales', 'd_sales', { responsibilities: 'Finds leads, writes the offers, follows up on replies.' }),
       per('p_khalid', 'Khalid', 'Customer service', 'd_support', { responsibilities: 'Answers client messages, logs requests, passes fixes to Production.' }),
-      per('p_gemini', 'Gemini', 'Research & drafting', 'd_ai', { kind: 'ai', availability: 'away', responsibilities: 'Placeholder: research notes and first drafts. Nothing is connected yet.' }),
-      per('p_gpt', 'GPT', 'Writing & code review', 'd_ai', { kind: 'ai', availability: 'away', responsibilities: 'Placeholder: text polish and code review. Nothing is connected yet.' }),
-      per('p_flow', 'Google Flow', 'Video generation', 'd_ai', { kind: 'ai', availability: 'away', responsibilities: 'Placeholder: short videos for the marketing room. Nothing is connected yet.' })
+      per('p_gemini', 'Gemini', 'Research & drafting', 'd_ai', { kind: 'ai', availability: 'away', responsibilities: 'Research notes and first drafts for the other rooms.' }),
+      per('p_gpt', 'GPT', 'Writing & code review', 'd_ai', { kind: 'ai', availability: 'away', responsibilities: 'Text polish and code review for the other rooms.' }),
+      per('p_flow', 'Google Flow', 'Video generation', 'd_ai', { kind: 'ai', availability: 'away', responsibilities: 'Short videos for the marketing room. No API: you drive this one by hand.' })
     ];
     function task(id, title, project, assigneeId, deptId, due, status, output, extra) {
       return Object.assign({ id: id, title: title, project: project, assigneeId: assigneeId, deptId: deptId, due: due, status: status, output: output, handovers: [], demo: true, createdAt: now, updatedAt: now }, extra || {});
@@ -467,9 +489,9 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
       task('t4', 'Check the coffee shop order form', 'Brew & Bean', 'p_hicham', 'd_prod', dayOffset(1), 'review', 'Form tested on a phone, result written down'),
       task('t5', 'Collect prices for the office app', 'Virtual office', 'p_omar', 'd_ops', dayOffset(3), 'new', 'Short list of costs, nothing booked'),
       task('t6', 'Draft 3 post ideas for this week', 'Marketing', 'p_imane', 'd_sales', dayOffset(2), 'in_progress', '3 ideas with a first line of text each'),
-      task('t7', 'Summarise the client brief', 'Virtual office', 'p_gemini', 'd_ai', dayOffset(1), 'new', 'Demo task: 10 bullet points. Not sent to any AI.'),
-      task('t8', 'Review the landing page text', 'Fade Studio site', 'p_gpt', 'd_ai', dayOffset(2), 'new', 'Demo task: notes on the headline and the offer. Not sent to any AI.'),
-      task('t9', 'Make a 15s video for the barbershop', 'Fade Studio', 'p_flow', 'd_ai', dayOffset(4), 'new', 'Demo task: one short clip. Not sent to any AI.'),
+      task('t7', 'Summarise the client brief', 'Virtual office', 'p_gemini', 'd_ai', dayOffset(1), 'new', 'Ten bullet points on what the client asked for.'),
+      task('t8', 'Review the landing page text', 'Fade Studio site', 'p_gpt', 'd_ai', dayOffset(2), 'new', 'Notes on the headline and the offer.'),
+      task('t9', 'Make a 15s video for the barbershop', 'Fade Studio', 'p_flow', 'd_ai', dayOffset(4), 'new', 'One short clip, 15 seconds.'),
       task('t10', 'Set up the new folder structure', 'Internal', 'p_omar', 'd_ops', dayOffset(-4), 'done', 'Folders created and shared with the team'),
       task('t11', 'Approve the weekly plan', 'Internal', 'p_yassine', 'd_mgmt', dayOffset(1), 'review', 'Plan approved or sent back with notes',
         { handovers: [{ at: now, fromPersonId: 'p_omar', fromDeptId: 'd_ops', toPersonId: 'p_yassine', toDeptId: 'd_mgmt', note: 'Weekly plan draft, with the delivery dates I suggest.' }] })
@@ -924,13 +946,20 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
         '<div class="kv"><span class="k">' + t('due') + '</span><span class="v">' + fmtDate(task.due) + '</span></div>' +
         (task.output ? '<div class="kv"><span class="k">' + t('output') + '</span><span class="v">' + esc(task.output) + '</span></div>' : '') +
         (p && p.kind === 'ai' ? '<div class="note" style="margin-top:10px">' + t('ai_task_note') + '</div>' : '') +
-        (task.aiReply ? '<div class="ai-panel" style="margin-top:10px"><div class="tiny muted">' + t('ai_task_reply') + ' &middot; ' + fmtAgo(task.aiReply.at) + '</div>' +
+        (chainOf(task).length ? aiChainHTML(task) : (task.aiReply ? '<div class="ai-panel" style="margin-top:10px"><div class="tiny muted">' + t('ai_task_reply') + ' &middot; ' + fmtAgo(task.aiReply.at) + '</div>' +
           (task.aiReply.error ? '<div class="tiny" style="color:#b91c1c">' + esc(task.aiReply.error) + '</div>' :
-            '<div class="small" style="white-space:pre-wrap">' + esc(task.aiReply.text) + '</div>') + '</div>' : '') +
+            '<div class="small" style="white-space:pre-wrap">' + esc(task.aiReply.text) + '</div>') + '</div>' : '')) +
         '<div class="divider" style="margin:12px 0"></div>' +
         '<div class="actions">' +
           (p && p.kind === 'ai' && aiStateOf(p) !== 'manual' ? '<button class="btn btn--sm btn--primary" data-act="ai-run" data-id="' + task.id + '"' +
             (ui.aiBusy === p.id ? ' disabled' : '') + '>' + (ui.aiBusy === p.id ? t('ai_thinking') : t('ai_run') + ' · ' + esc(p.name)) + '</button>' : '') +
+          (p && p.kind === 'ai' ? aiTeammates().filter(function (x) { return x.id !== p.id; }).map(function (x) {
+            return '<button class="btn btn--sm" data-act="ai-pass" data-id="' + task.id + '" data-to="' + x.id + '"' +
+              (ui.aiBusy || ui.aiChainRunning ? ' disabled' : '') + '>' + t('ai_pass') + ' · ' + esc(x.name) + '</button>';
+          }).join('') : '') +
+          (p && p.kind === 'ai' && aiTeammates().filter(function (x) { return aiStateOf(x) === 'connected'; }).length > 1 ?
+            '<button class="btn btn--sm" data-act="ai-chain" data-id="' + task.id + '"' + (ui.aiBusy || ui.aiChainRunning ? ' disabled' : '') + '>' +
+            (ui.aiChainRunning ? t('ai_thinking') : t('ai_chain_run')) + '</button>' : '') +
           (task.status === 'new' ? '<button class="btn btn--sm" data-act="status" data-id="' + task.id + '" data-status="in_progress">' + t('start') + '</button>' : '') +
           (task.status === 'in_progress' ? '<button class="btn btn--sm" data-act="status" data-id="' + task.id + '" data-status="review">' + t('send_review') + '</button>' : '') +
           (task.status === 'review' ? '<button class="btn btn--sm" data-act="status" data-id="' + task.id + '" data-status="done">' + t('complete') + '</button>' : '') +
@@ -1101,26 +1130,171 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
         max_tokens: 1200
       };
     }
-    fetch(url, { method: 'POST', headers: headers, body: JSON.stringify(body) })
-      .then(function (r) { return r.text().then(function (txt) { return { ok: r.ok, status: r.status, txt: txt }; }); })
-      .then(function (res) {
-        var j = null;
-        try { j = JSON.parse(res.txt); } catch (e) {}
-        if (!res.ok) {
-          var msg = (j && j.error && (j.error.message || j.error.status)) ? (j.error.message || j.error.status) : String(res.txt || '').slice(0, 200);
-          finish({ error: 'HTTP ' + res.status + ' · ' + msg });
-          return;
+    var payload = JSON.stringify(body);
+    function attempt(n) {
+      var opts = { method: 'POST', headers: headers, body: payload };
+      var ctl = null, timer = null;
+      try {
+        ctl = new AbortController();
+        opts.signal = ctl.signal;
+        timer = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 75000);
+      } catch (e) { ctl = null; }
+      fetch(url, opts)
+        .then(function (r) {
+          if (timer) clearTimeout(timer);
+          return r.text().then(function (txt) { return { ok: r.ok, status: r.status, txt: txt }; });
+        })
+        .then(function (res) {
+          var j = null;
+          try { j = JSON.parse(res.txt); } catch (e) {}
+          if (!res.ok) {
+            var raw = (j && j.error && (j.error.message || j.error.status)) ? (j.error.message || j.error.status) : String(res.txt || '').slice(0, 200);
+            if ((res.status === 429 || res.status >= 500) && n < 1) { setTimeout(function () { attempt(n + 1); }, 2500); return; }
+            var msg = 'HTTP ' + res.status + ' \u00b7 ' + raw;
+            if (res.status === 429) msg += ' \u00b7 ' + t('ai_rate_msg');
+            if (res.status === 404) msg += ' \u00b7 ' + t('ai_model_msg');
+            finish({ error: msg });
+            return;
+          }
+          var text = '';
+          if (cfg.provider === 'gemini' && j && j.candidates && j.candidates[0] && j.candidates[0].content) {
+            text = (j.candidates[0].content.parts || []).map(function (x) { return x.text || ''; }).join('').trim();
+          } else if (j && j.choices && j.choices[0] && j.choices[0].message) {
+            text = String(j.choices[0].message.content || '').trim();
+          }
+          if (!text) { finish({ error: t('ai_net_err') }); return; }
+          finish({ text: text, model: cfg.model });
+        })
+        .catch(function () { if (timer) clearTimeout(timer); finish({ error: t('ai_net_err') }); });
+    }
+    attempt(0);
+  }
+
+  /* ---------- AI chain: one teammate passes work to the next ---------- */
+  function aiTeammates() {
+    return state.people.filter(function (p) { return p.kind === 'ai'; });
+  }
+  function chainOf(task) {
+    if (!task) return [];
+    if (!Array.isArray(task.chain)) task.chain = [];
+    return task.chain;
+  }
+  function chainPrompt(task, person, chain) {
+    var prev = chain.map(function (c, i) {
+      return (i + 1) + ') ' + c.name + ' (' + (c.role || '') + ')' +
+        (c.error ? ' - failed: ' + c.error : ':\n' + String(c.text || '').slice(0, 1500));
+    }).join('\n\n');
+    return 'Task: ' + task.title +
+      '\nProject: ' + (task.project || '-') +
+      '\nDue: ' + (task.due || '-') +
+      '\nWhat is expected: ' + (task.output || '-') +
+      (prev ? '\n\nWork your teammates already did, in order. Build on it, do not repeat it:\n' + prev : '') +
+      '\n\nYour part as ' + person.name + (person.role ? ' (' + person.role + ')' : '') + ': ' +
+      (prev ? 'check what came before, fix what is wrong, then add only what your role adds.'
+            : 'write the actual deliverable now.') +
+      '\nBe concrete. No preamble. Under 200 words.';
+  }
+  function aiRunStep(task, person, cb) {
+    if (!task || !person) return;
+    var prompt = chainPrompt(task, person, chainOf(task));
+    ui.aiBusy = person.id; render();
+    aiCall(person, prompt, function (r) {
+      ui.aiBusy = null;
+      var at = nowISO();
+      chainOf(task).push(r.error
+        ? { at: at, personId: person.id, name: person.name, role: person.role || '', error: r.error }
+        : { at: at, personId: person.id, name: person.name, role: person.role || '', text: r.text, model: r.model });
+      task.aiReply = r.error ? { at: at, error: r.error } : { at: at, text: r.text, model: r.model };
+      task.updatedAt = at;
+      if (!r.error) {
+        touchPerson(person.id, 'Added their part to "' + task.title + '"');
+        log(person.name + ' added their part to "' + task.title + '"');
+      }
+      save(); render();
+      if (typeof cb === 'function') cb(r);
+    });
+  }
+  function aiHandoverEntry(task, fromP, to) {
+    task.handovers = task.handovers || [];
+    task.handovers.push({
+      at: nowISO(),
+      fromPersonId: fromP ? fromP.id : '',
+      fromDeptId: task.deptId,
+      toPersonId: to.id,
+      toDeptId: to.deptId || task.deptId,
+      note: t('ai_handover_note') + ': ' + (fromP ? fromP.name : '-') + ' \u2192 ' + to.name
+    });
+    task.assigneeId = to.id;
+    if (to.deptId) task.deptId = to.deptId;
+    task.updatedAt = nowISO();
+    touchPerson(to.id, 'Task "' + task.title + '" passed to you');
+    log('AI handover: "' + task.title + '" to ' + to.name);
+  }
+  function aiPassTo(taskId, toId) {
+    var task = taskById(taskId), to = personById(toId);
+    if (!task || !to || ui.aiBusy || ui.aiChainRunning) return;
+    var owner = personById(task.assigneeId);
+    function move() {
+      var fromP = personById(task.assigneeId);
+      if (fromP && fromP.id === to.id) return;
+      aiHandoverEntry(task, fromP, to);
+      save(); render(); toast(t('ai_passed') + ' ' + to.name);
+    }
+    var chain = chainOf(task);
+    var last = chain[chain.length - 1];
+    var ownerRuns = owner && owner.kind === 'ai' && aiStateOf(owner) === 'connected' && !(last && last.personId === owner.id);
+    if (ownerRuns) aiRunStep(task, owner, function () { move(); }); else move();
+  }
+  function aiChainRun(taskId) {
+    var task = taskById(taskId);
+    if (!task || ui.aiBusy || ui.aiChainRunning) return;
+    var all = aiTeammates();
+    if (!all.length) return;
+    var start = 0, k;
+    for (k = 0; k < all.length; k++) { if (all[k].id === task.assigneeId) start = k; }
+    var order = [];
+    for (k = 0; k < all.length; k++) order.push(all[(start + k) % all.length]);
+    var runnable = order.filter(function (x) { return aiStateOf(x) === 'connected'; });
+    var manual = order.filter(function (x) { return aiStateOf(x) === 'manual'; });
+    if (!runnable.length) { toast(t('ai_chain_no_keys')); return; }
+    ui.aiChainRunning = true;
+    var i = 0;
+    function finishChain() {
+      manual.forEach(function (m) {
+        var ch = chainOf(task), lastM = ch[ch.length - 1];
+        if (!(lastM && lastM.personId === m.id)) {
+          ch.push({ at: nowISO(), personId: m.id, name: m.name, role: m.role || '', manual: true });
         }
-        var text = '';
-        if (cfg.provider === 'gemini' && j && j.candidates && j.candidates[0] && j.candidates[0].content) {
-          text = (j.candidates[0].content.parts || []).map(function (x) { return x.text || ''; }).join('').trim();
-        } else if (j && j.choices && j.choices[0] && j.choices[0].message) {
-          text = String(j.choices[0].message.content || '').trim();
-        }
-        if (!text) { finish({ error: t('ai_net_err') }); return; }
-        finish({ text: text, model: cfg.model });
-      })
-      .catch(function () { finish({ error: t('ai_net_err') }); });
+      });
+      ui.aiChainRunning = false;
+      save(); render(); toast(t('ai_chain_done'));
+    }
+    function next() {
+      if (i >= runnable.length) { finishChain(); return; }
+      var person = runnable[i++];
+      var owner = personById(task.assigneeId);
+      if (!owner || owner.id !== person.id) { aiHandoverEntry(task, owner, person); save(); render(); }
+      setTimeout(function () {
+        aiRunStep(task, person, function () { setTimeout(next, 700); });
+      }, 250);
+    }
+    next();
+  }
+  function aiChainHTML(task) {
+    var chain = chainOf(task);
+    if (!chain.length) return '';
+    var items = chain.map(function (c, i) {
+      var meta = '<strong>' + esc(c.name) + '</strong>' + (c.role ? ' \u00b7 ' + esc(c.role) : '') + ' \u00b7 ' + fmtAgo(c.at) +
+        (c.manual ? ' \u00b7 ' + t('ai_manual') : (c.model ? ' \u00b7 ' + esc(c.model) : ''));
+      var body = c.error
+        ? '<div class="tiny" style="color:#b91c1c">' + esc(c.error) + '</div>'
+        : (c.manual ? '<div class="tiny muted">' + t('ai_chain_manual') + '</div>'
+          : '<div class="small" style="white-space:pre-wrap">' + esc(c.text) + '</div>');
+      return '<li><div class="h-at">' + (i + 1) + '. ' + meta + '</div>' + body + '</li>';
+    }).join('');
+    return '<div class="section-head"><h2>' + t('ai_chain') + '</h2></div>' +
+      '<div class="tiny muted" style="margin:-4px 0 8px">' + t('ai_chain_hint') + '</div>' +
+      '<ul class="hist">' + items + '</ul>';
   }
 
   function aiPanelHTML(p) {
@@ -1447,6 +1621,8 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
         save(); render();
       });
     }
+    else if (act === 'ai-pass') { aiPassTo(id, el.getAttribute('data-to')); }
+    else if (act === 'ai-chain') { aiChainRun(id); }
     else if (act === 'zoom' && window.Office3D) { window.Office3D.zoom(el.getAttribute('data-dir') === 'in' ? 1 : -1); }
     else if (act === 'recenter' && window.Office3D) { window.Office3D.resetView(); }
     else if (act === 'toggle-view') {
