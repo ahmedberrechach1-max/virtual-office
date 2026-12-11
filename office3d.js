@@ -85,8 +85,8 @@
     var padL = o.rtl ? 26 : 40, padR = o.rtl ? 40 : 26;
     if (o.accent) { if (o.rtl) padR += 22; else padL += 22; }
     ctx.direction = o.rtl ? 'rtl' : 'ltr';
-    ctx.textAlign = o.rtl ? 'right' : 'left';
-    var x = o.rtl ? W - padR : padL;
+    ctx.textAlign = o.center ? 'center' : (o.rtl ? 'right' : 'left');
+    var x = o.center ? W / 2 : (o.rtl ? W - padR : padL);
     var maxW = W - padL - padR;
     ctx.textBaseline = 'middle';
     ctx.fillStyle = o.fg || '#0f172a';
@@ -112,7 +112,7 @@
   /* ---------- layout ---------- */
   function buildLayout(deps) {
     var n = Math.max(1, deps.length);
-    var perRow = Math.min(n, Math.max(2, Math.ceil(Math.sqrt(n * 1.7))));
+    var perRow = Math.min(n, Math.max(2, Math.ceil(Math.sqrt(n))));
     var rows = Math.ceil(n / perRow);
     var width = SIDE * 2 + perRow * RW + (perRow - 1) * RGAP;
     var depth = rows * (RD + CORR);
@@ -306,8 +306,10 @@
   function makePerson(reg, person, accent, skinIdx) {
     var g = new T.Group();
     var skin = ['#f3c9a4', '#e0ac69', '#c68642', '#8d5524', '#ffdbac'][skinIdx % 5];
-    var shirt = person.kind === 'ai' ? '#7c3aed' : mix(accent, '#ffffff', 0.15);
-    var shirtMat = mat(reg, shirt, person.kind === 'ai' ? { emissive: '#4c1d95', emissiveIntensity: 0.25 } : null);
+    var assist = person.kind === 'assistant';
+    var shirt = person.kind === 'ai' ? '#7c3aed' : (assist ? '#f59e0b' : mix(accent, '#ffffff', 0.15));
+    var shirtMat = mat(reg, shirt, person.kind === 'ai' ? { emissive: '#4c1d95', emissiveIntensity: 0.25 }
+      : (assist ? { emissive: '#b45309', emissiveIntensity: 0.22 } : null));
     var skinMat = mat(reg, skin);
     var darkMat = mat(reg, '#1f2937');
 
@@ -349,7 +351,7 @@
     head.position.y = 1.57; head.castShadow = true;
     head.scale.set(1, 1.06, 1);
     g.add(head);
-    var hair = new T.Mesh(reg.geo(new T.SphereGeometry(0.175, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.62)), mat(reg, person.kind === 'ai' ? '#312e81' : ['#111827', '#3f2d1e', '#1f2937'][skinIdx % 3]));
+    var hair = new T.Mesh(reg.geo(new T.SphereGeometry(0.175, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.62)), mat(reg, person.kind === 'ai' ? '#312e81' : (assist ? '#7c2d12' : ['#111827', '#3f2d1e', '#1f2937'][skinIdx % 3])));
     hair.position.y = 1.6;
     g.add(hair);
 
@@ -556,11 +558,20 @@
       var sub = p.role || '';
       if (p.kind === 'ai') sub = 'AI' + (p.role ? ' · ' + p.role : '');
       var label = makeLabel(reg, {
-        title: p.name, sub: sub, accent: availColor(p.availability),
+        title: p.name, sub: sub,
+        accent: p.kind === 'assistant' ? '#d97706' : availColor(p.availability),
+        bg: p.kind === 'assistant' ? 'rgba(255,251,235,0.98)' : null,
+        border: p.kind === 'assistant' ? '#fcd34d' : null,
         rtl: rtl, w: 3.4, h: 132, fs: 46, subFs: 30
       });
       label.position.set(0, 2.18, 0);
       g.add(label);
+
+      if (p.kind === 'assistant') {
+        var star = makeLabel(reg, { title: '\u2605', rtl: false, center: true, w: 0.64, h: 430, fs: 300, bg: '#fde68a', fg: '#92400e', border: '#f59e0b' });
+        star.position.set(0, 3.12, 0);
+        g.add(star);
+      }
 
       var bubble = makeLabel(reg, { title: '\u2026', rtl: false, w: 0.95, h: 110, fs: 64, bg: 'rgba(255,255,255,0.97)' });
       bubble.position.set(0.55, 2.62, 0);
@@ -723,6 +734,7 @@
     /* status ring */
     var c = availColor(a.p.availability);
     if (a.p.kind === 'ai') c = (S.opts && S.opts.aiState && S.opts.aiState(a.p) === 'connected') ? '#22d3ee' : '#94a3b8';
+    if (a.p.kind === 'assistant') c = '#f59e0b';
     if (a.ringMat.color.getHexString() !== c.replace('#', '')) a.ringMat.color.set(c);
     a.ringMat.opacity = a.p.availability === 'available' ? 0.35 + 0.25 * Math.abs(Math.sin(S.clock * 1.6 + a.phase)) : 0.4;
 
@@ -1029,6 +1041,19 @@
     S.cam.wantZoom = Math.max(0.35, Math.min(3.2, S.cam.wantZoom * (dir > 0 ? 1.25 : 0.8)));
   }
 
+  function focus(id, z) {
+    var a = null;
+    for (var i = 0; i < S.actors.length; i++) if (S.actors[i].id === id) a = S.actors[i];
+    if (!a) return false;
+    S.cam.tgt.x = a.x;
+    S.cam.tgt.z = a.z;
+    S.cam.tgt.y = 0.6;
+    S.userPan = true;
+    S.userZoom = true;
+    S.cam.wantZoom = Math.max(0.35, Math.min(3.2, z || 1.9));
+    return true;
+  }
+
   function resetView() {
     S.cam.az = -0.30; S.cam.pol = 0.72;
     S.cam.tgt.set(0, 0.6, 0);
@@ -1037,7 +1062,7 @@
   }
 
   global.Office3D = {
-    supported: supported, attach: attach, detach: detach, zoom: zoom, resetView: resetView,
+    supported: supported, attach: attach, detach: detach, zoom: zoom, resetView: resetView, focus: focus,
     resize: fit,
     debug: function () {
       return {
