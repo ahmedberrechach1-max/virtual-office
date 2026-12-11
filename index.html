@@ -323,6 +323,7 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
       loreen_updated: 'updated',
       loreen_reload: 'Read the file again',
       find_loreen: 'Find Loreen',
+      ai_groq_hint: 'Groq free plan: 30 requests a minute and 1,000 a day. Key from console.groq.com, saved in this browser only. If the model is refused it falls back to qwen/qwen3.8-27b.',
       status_waiting: 'Waiting',
       kind_assistant: 'Personal assistant',
       assistant_word: 'Personal assistant'
@@ -432,6 +433,7 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
       loreen_updated: 'تحدثات',
       loreen_reload: 'عاود قرا الملف',
       find_loreen: 'لقا لورين',
+      ai_groq_hint: 'الخطة المجانية ديال Groq: 30 طلب فالدقيقة و1000 فالنهار. المفتاح من console.groq.com، كيتسجل غير فهاد المتصفح. إلا ترفض الموديل كيدوز لـqwen/qwen3.8-27b.',
       status_waiting: 'كتسنى',
       kind_assistant: 'مساعد شخصي',
       assistant_word: 'مساعد شخصي'
@@ -501,6 +503,7 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
       per('p_gemini', 'Gemini', 'Research & drafting', 'd_ai', { kind: 'ai', availability: 'away', responsibilities: 'Research notes and first drafts for the other rooms.' }),
       per('p_gpt', 'GPT', 'Writing & code review', 'd_ai', { kind: 'ai', availability: 'away', responsibilities: 'Text polish and code review for the other rooms.' }),
       per('p_flow', 'Google Flow', 'Video generation', 'd_ai', { kind: 'ai', availability: 'away', responsibilities: 'Short videos for the marketing room. No API: you drive this one by hand.' }),
+      per('p_groq', 'Groq', 'Fast checks & summaries', 'd_ai', { kind: 'ai', availability: 'away', responsibilities: 'Fast answers and short checks for the other rooms. Free plan: 30 requests a minute, 1,000 a day.' }),
       per('p_loreen', 'Loreen', 'مساعدتك الشخصية', 'd_loreen', { kind: 'assistant', availability: 'available', responsibilities: "Ahmed's personal assistant. Keeps his list moving and tells him what changed." })
     ];
     function task(id, title, project, assigneeId, deptId, due, status, output, extra) {
@@ -516,6 +519,7 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
       task('t7', 'Summarise the client brief', 'Virtual office', 'p_gemini', 'd_ai', dayOffset(1), 'new', 'Ten bullet points on what the client asked for.'),
       task('t8', 'Review the landing page text', 'Fade Studio site', 'p_gpt', 'd_ai', dayOffset(2), 'new', 'Notes on the headline and the offer.'),
       task('t9', 'Make a 15s video for the barbershop', 'Fade Studio', 'p_flow', 'd_ai', dayOffset(4), 'new', 'One short clip, 15 seconds.'),
+      task('t12', 'Check the landing page for typos', 'Fade Studio site', 'p_groq', 'd_ai', dayOffset(2), 'new', 'A short list of typos and awkward lines, nothing rewritten.'),
       task('t10', 'Set up the new folder structure', 'Internal', 'p_omar', 'd_ops', dayOffset(-4), 'done', 'Folders created and shared with the team'),
       task('t11', 'Approve the weekly plan', 'Internal', 'p_yassine', 'd_mgmt', dayOffset(1), 'review', 'Plan approved or sent back with notes',
         { handovers: [{ at: now, fromPersonId: 'p_omar', fromDeptId: 'd_ops', toPersonId: 'p_yassine', toDeptId: 'd_mgmt', note: 'Weekly plan draft, with the delivery dates I suggest.' }] })
@@ -1105,9 +1109,12 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
 
   /* ---------------- AI teammates ---------------- */
   var KEY_STORE = 'virtual-office-ai-keys';
+  var GROQ_BASE = 'https://api.groq.com/openai';
+  var GROQ_MODEL_ALT = 'qwen/qwen3.8-27b';
   var AI_DEFAULTS = {
     p_gemini: { provider: 'gemini', model: 'gemini-4-hydrogen' },
     p_gpt: { provider: 'openai', model: 'gpt-4o-mini' },
+    p_groq: { provider: 'groq', model: 'openai/gpt-oss-120b' },
     p_flow: { provider: 'manual', model: '' }
   };
 
@@ -1157,7 +1164,8 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
         generationConfig: { temperature: 0.6, maxOutputTokens: 1400 }
       };
     } else {
-      url = (cfg.baseUrl || 'https://api.openai.com').replace(/\/+$/, '') + '/v1/chat/completions';
+      var base = cfg.baseUrl || (cfg.provider === 'groq' ? GROQ_BASE : 'https://api.openai.com');
+      url = base.replace(/\/+$/, '') + '/v1/chat/completions';
       headers['Authorization'] = 'Bearer ' + key;
       body = {
         model: cfg.model,
@@ -1165,6 +1173,7 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
         max_tokens: 1200
       };
     }
+    var usedModel = cfg.model;
     var payload = JSON.stringify(body);
     function attempt(n) {
       var opts = { method: 'POST', headers: headers, body: payload };
@@ -1184,6 +1193,13 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
           try { j = JSON.parse(res.txt); } catch (e) {}
           if (!res.ok) {
             var raw = (j && j.error && (j.error.message || j.error.status)) ? (j.error.message || j.error.status) : String(res.txt || '').slice(0, 200);
+            if (cfg.provider === 'groq' && (res.status === 400 || res.status === 404) && usedModel !== GROQ_MODEL_ALT) {
+              usedModel = GROQ_MODEL_ALT;
+              body.model = usedModel;
+              payload = JSON.stringify(body);
+              attempt(n);
+              return;
+            }
             if ((res.status === 429 || res.status >= 500) && n < 1) { setTimeout(function () { attempt(n + 1); }, 2500); return; }
             var msg = 'HTTP ' + res.status + ' \u00b7 ' + raw;
             if (res.status === 429) msg += ' \u00b7 ' + t('ai_rate_msg');
@@ -1198,7 +1214,7 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
             text = String(j.choices[0].message.content || '').trim();
           }
           if (!text) { finish({ error: t('ai_net_err') }); return; }
-          finish({ text: text, model: cfg.model });
+          finish({ text: text, model: usedModel });
         })
         .catch(function () { if (timer) clearTimeout(timer); finish({ error: t('ai_net_err') }); });
     }
@@ -1336,6 +1352,17 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
   var LOREEN_ID = 'p_loreen';
   var LOREEN_FILE = 'loreen-tasks.json';
 
+  function migrateGroq() {
+    for (var i = 0; i < state.people.length; i++) if (state.people[i].id === 'p_groq') return;
+    state.people.push({
+      id: 'p_groq', name: 'Groq', role: 'Fast checks & summaries', deptId: 'd_ai', kind: 'ai',
+      availability: 'away', demo: false,
+      responsibilities: 'Fast answers and short checks for the other rooms. Free plan: 30 requests a minute, 1,000 a day.',
+      lastUpdate: { text: '', at: nowISO() },
+      ai: { provider: 'groq', model: 'openai/gpt-oss-120b', baseUrl: '' }
+    });
+  }
+
   function migrateLoreen() {
     var dep = null;
     for (var i = 0; i < state.departments.length; i++) if (state.departments[i].id === 'd_loreen') dep = state.departments[i];
@@ -1454,15 +1481,16 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
         '<form data-form="ai" data-id="' + p.id + '">' +
           '<div class="row2">' +
             '<div class="field"><label>' + t('ai_provider') + '</label><select name="provider">' +
-              [['gemini', 'Gemini (Google)'], ['openai', 'OpenAI (GPT)'], ['manual', t('ai_manual')]].map(function (o) {
+              [['gemini', 'Gemini (Google)'], ['groq', 'Groq (free plan)'], ['openai', 'OpenAI (GPT)'], ['manual', t('ai_manual')]].map(function (o) {
                 return '<option value="' + o[0] + '"' + (cfg.provider === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>';
               }).join('') + '</select></div>' +
-            '<div class="field"><label>' + t('ai_model') + '</label><input name="model" value="' + esc(cfg.model) + '" placeholder="gemini-4-hydrogen" /></div>' +
+            '<div class="field"><label>' + t('ai_model') + '</label><input name="model" value="' + esc(cfg.model) + '" placeholder="' + (cfg.provider === 'groq' ? 'openai/gpt-oss-120b' : 'gemini-4-hydrogen') + '" /></div>' +
           '</div>' +
           '<div class="field"><label>' + t('ai_key') + '</label>' +
-            '<input name="key" type="password" autocomplete="off" spellcheck="false" placeholder="' + (keys[cfg.provider] ? '••••••••' : 'AIza...') + '" />' +
-            '<div class="tiny muted">' + (keys[cfg.provider] ? t('ai_key_saved') : t('ai_hint')) + '</div></div>' +
-          '<div class="field"><label>' + t('ai_base') + '</label><input name="baseUrl" value="' + esc(cfg.baseUrl) + '" placeholder="https://api.openai.com" />' +
+            '<input name="key" type="password" autocomplete="off" spellcheck="false" placeholder="' + (keys[cfg.provider] ? '••••••••' : (cfg.provider === 'groq' ? 'gsk_...' : 'AIza...')) + '" />' +
+            '<div class="tiny muted">' + (keys[cfg.provider] ? t('ai_key_saved') : t('ai_hint')) + '</div>' +
+            (cfg.provider === 'groq' ? '<div class="tiny muted">' + t('ai_groq_hint') + '</div>' : '') + '</div>' +
+          '<div class="field"><label>' + t('ai_base') + '</label><input name="baseUrl" value="' + esc(cfg.baseUrl) + '" placeholder="' + (cfg.provider === 'groq' ? GROQ_BASE : 'https://api.openai.com') + '" />' +
             '<div class="tiny muted">' + t('ai_proxy_note') + '</div></div>' +
           '<div class="form-actions">' +
             '<button type="button" class="btn btn--sm" data-act="ai-clear" data-id="' + p.id + '">' + t('ai_clear') + '</button>' +
@@ -1481,6 +1509,7 @@ main{padding:16px 16px 96px;max-width:1080px;margin:0 auto}
       }
     });
     migrateLoreen();
+    migrateGroq();
   }
 
   /* ---------------- mutations ---------------- */
